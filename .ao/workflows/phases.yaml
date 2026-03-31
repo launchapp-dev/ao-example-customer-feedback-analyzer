@@ -1,0 +1,148 @@
+phases:
+  scrape-reviews:
+    mode: agent
+    agent: review-scraper
+    directive: |
+      Scrape new customer reviews from all configured sources.
+
+      1. Read config/sources.yaml for review source URLs and CSS selectors
+      2. Read data/scrape-log.json for last scrape timestamps
+      3. Use Playwright MCP to navigate each source, extract reviews, handle pagination
+      4. Playwright handles both JS-rendered and static pages — navigate all sources the same way
+      5. Deduplicate against existing reviews in data/reviews/
+      6. Write new reviews to data/reviews/{today}.json
+      7. Update data/scrape-log.json with scrape metadata
+
+      Emit decision: "sufficient" (5+ new reviews) or "insufficient" (skip analysis).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, new_review_count, reasoning]
+
+  analyze-sentiment:
+    mode: agent
+    agent: sentiment-analyzer
+    directive: |
+      Analyze sentiment for all newly scraped reviews.
+
+      1. Read new reviews from data/reviews/{today}.json
+      2. Read config/product-areas.yaml and config/thresholds.yaml
+      3. For each review: classify sentiment, score 0-1, assess urgency, map to product areas
+      4. Retrieve and compare against historical baselines from memory MCP
+      5. Update memory MCP with today's sentiment data
+      6. Write analyzed reviews to data/analyzed/{today}.json
+      7. Write daily sentiment summary to data/sentiment/daily/{today}.json
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  extract-themes:
+    mode: agent
+    agent: theme-extractor
+    directive: |
+      Extract recurring themes and patterns from today's analyzed reviews.
+
+      1. Read analyzed reviews from data/analyzed/{today}.json
+      2. Read existing theme registry from data/themes/registry.json
+      3. Use sequential-thinking to cluster reviews by topic and identify patterns
+      4. Update theme registry with new themes and updated frequency counts
+      5. Write daily theme report to data/themes/daily/{today}.json
+
+      Focus on: feature requests, pain points, praise patterns, and emerging themes.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  aggregate-weekly:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/aggregate-weekly.sh"]
+      cwd_mode: task_root
+      timeout_secs: 120
+    directive: |
+      Aggregate the past 7 days of daily sentiment and theme data into a weekly summary.
+      Writes output to data/summaries/weekly/{date}.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  generate-recommendations:
+    mode: agent
+    agent: recommendation-writer
+    directive: |
+      Generate prioritized product recommendations from weekly feedback data.
+
+      1. Read weekly summary from data/summaries/weekly/{date}.json
+      2. Read theme registry from data/themes/registry.json
+      3. Read config/product-areas.yaml for product area taxonomy
+      4. Retrieve past recommendations from memory MCP
+      5. Score themes by frequency x severity x sentiment impact
+      6. Write recommendations to output/recommendations/weekly-{date}.md
+      7. Store recommendations in memory MCP
+
+      Emit decision: "actionable" (critical issues found) or "stable" (no urgent changes needed).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, critical_issues_count, reasoning]
+
+  write-executive-summary:
+    mode: agent
+    agent: executive-summarizer
+    directive: |
+      Generate the weekly executive summary with satisfaction trends and scorecards.
+
+      1. Read weekly summary and recommendations
+      2. Retrieve 30-day and 90-day trends from memory MCP
+      3. Compare with last 4 weekly summaries
+      4. Write output/reports/executive-{date}.md
+      5. Update memory MCP with this week's summary data
+
+      Write for a busy executive. Numbers over adjectives. Lead with the signal.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  aggregate-monthly:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/aggregate-monthly.sh"]
+      cwd_mode: task_root
+      timeout_secs: 180
+    directive: |
+      Aggregate the past month of weekly summaries into a monthly summary.
+      Writes output to data/summaries/monthly/{date}.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  generate-monthly-report:
+    mode: agent
+    agent: recommendation-writer
+    directive: |
+      Generate the comprehensive monthly deep-dive report.
+
+      1. Read monthly summary from data/summaries/monthly/{date}.json
+      2. Retrieve 90-day historical data from memory MCP
+      3. Write output/reports/monthly-{date}.md with:
+         - Theme evolution matrix
+         - Per-area sentiment deep dive
+         - Strategic product direction recommendations
+         - Competitive signals from review mentions
+         - Data quality assessment
+      4. Update memory MCP with monthly snapshot
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true

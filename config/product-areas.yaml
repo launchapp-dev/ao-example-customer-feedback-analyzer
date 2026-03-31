@@ -1,0 +1,159 @@
+product_areas:
+  - id: onboarding
+    name: "Onboarding & Setup"
+    keywords:
+      - setup
+      - onboarding
+      - getting started
+      - install
+      - configure
+      - configuration
+      - first time
+      - initial
+      - registration
+      - sign up
+      - account creation
+
+  - id: dashboard
+    name: "Dashboard & Analytics"
+    keywords:
+      - dashboard
+      - analytics
+      - reports
+      - reporting
+      - charts
+      - graphs
+      - metrics
+      - data
+      - visualization
+      - insights
+      - KPI
+
+  - id: integrations
+    name: "Integrations"
+    keywords:
+      - integration
+      - connect
+      - api
+      - webhook
+      - sync
+      - import
+      - export
+      - third party
+      - plugin
+      - extension
+      - zapier
+      - slack
+      - salesforce
+
+  - id: performance
+    name: "Performance & Reliability"
+    keywords:
+      - slow
+      - fast
+      - speed
+      - loading
+      - lag
+      - performance
+      - responsive
+      - latency
+      - crash
+      - downtime
+      - outage
+      - timeout
+      - hang
+
+  - id: pricing
+    name: "Pricing & Billing"
+    keywords:
+      - price
+      - pricing
+      - cost
+      - expensive
+      - cheap
+      - billing
+      - invoice
+      - plan
+      - subscription
+      - tier
+      - value
+      - ROI
+      - budget
+      - overage
+
+  - id: support
+    name: "Customer Support"
+    keywords:
+      - support
+      - help
+      - response time
+      - ticket
+      - customer service
+      - documentation
+      - docs
+      - tutorial
+      - chat support
+      - email support
+      - helpdesk
+      - SLA
+
+  - id: mobile
+    name: "Mobile Experience"
+    keywords:
+      - mobile
+      - app
+      - phone
+      - tablet
+      - iOS
+      - android
+      - responsive
+      - touch
+      - native app
+      - PWA
+
+  - id: ux
+    name: "User Experience & Design"
+    keywords:
+      - UI
+      - UX
+      - interface
+      - design
+      - intuitive
+      - confusing
+      - easy to use
+      - user friendly
+      - navigation
+      - workflow
+      - layout
+      - clunky
+      - clean
+
+  - id: features
+    name: "Core Features"
+    keywords:
+      - feature
+      - functionality
+      - capability
+      - tool
+      - option
+      - missing
+      - lack
+      - wish
+      - would like
+      - request
+
+  - id: security
+    name: "Security & Compliance"
+    keywords:
+      - security
+      - compliance
+      - GDPR
+      - SOC2
+      - privacy
+      - data protection
+      - permissions
+      - access control
+      - audit
+      - encryption
+      - SSO
+      - SAML

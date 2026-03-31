@@ -1,0 +1,31 @@
+report:
+  product_name: "Your Product Name"
+  company_name: "Your Company"
+
+  # Output formatting
+  executive_summary:
+    max_length_words: 800
+    include_ascii_trend: true
+    trend_chart_weeks: 12          # show 12-week trend in ASCII chart
+    score_scale: 100               # normalize sentiment to 0-100 for executives
+
+  recommendations:
+    top_n: 5                       # include top N recommendations per weekly report
+    include_effort_estimate: true
+    include_customer_quotes: true
+    min_quotes_per_recommendation: 2
+
+  monthly:
+    trend_lookback_months: 3       # compare current month against last N months
+    include_competitive_section: true
+    include_data_quality_report: true
+
+  # Sentiment score display
+  display:
+    show_raw_scores: true          # show 0.0-1.0 scores alongside 0-100 scaled
+    decimal_places: 2
+
+  # Distribution channels (for future automation)
+  channels:
+    slack_webhook: ""              # optional: post summary to Slack
+    email_recipients: []           # optional: email list for weekly digest

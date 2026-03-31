@@ -1,0 +1,60 @@
+sentiment:
+  positive_threshold: 0.7    # score >= 0.7 classified as positive
+  negative_threshold: 0.3    # score <= 0.3 classified as negative
+  # 0.3 < score < 0.7 = neutral or mixed
+
+urgency:
+  high_keywords:
+    - cancel
+    - canceling
+    - cancelled
+    - leaving
+    - switching
+    - churning
+    - unacceptable
+    - broken
+    - furious
+    - angry
+    - worst
+    - terrible
+    - disaster
+    - refund
+    - scam
+  medium_keywords:
+    - frustrated
+    - frustrating
+    - disappointed
+    - annoying
+    - annoyed
+    - bug
+    - issue
+    - problem
+    - broken feature
+    - glitch
+    - error
+    - fail
+    - not working
+
+alerts:
+  # Workflow behavior thresholds
+  min_reviews_for_analysis: 5       # daily-scrape skips analysis below this
+  critical_theme_frequency: 20      # theme flagged critical above this count
+
+  # Alert triggers for executive reports
+  sentiment_drop_threshold: -10     # alert if weekly sentiment drops >10% week-over-week
+  area_sentiment_critical: 0.35     # alert if product area drops below this
+  high_urgency_count_alert: 5       # alert if 5+ high-urgency reviews in a week
+  new_theme_alert_frequency: 3      # alert if new theme appears 3+ times in one day
+
+reporting:
+  # For recommendation scoring: priority_score = frequency * severity_weight * sentiment_impact
+  severity_weights:
+    feature_request: 0.6
+    pain_point: 1.0
+    general_feedback: 0.3
+    praise: 0.1
+  sentiment_impact_multiplier: 2.0  # negative sentiment amplifies priority score
+
+  # Minimum data for meaningful weekly analysis
+  min_reviews_for_weekly: 20
+  min_reviews_for_monthly: 60

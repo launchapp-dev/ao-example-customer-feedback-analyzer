@@ -1,0 +1,15 @@
+schedules:
+  - id: daily-review-scrape
+    cron: "0 6 * * *"
+    workflow_ref: daily-scrape
+    enabled: true
+
+  - id: weekly-executive-report
+    cron: "0 8 * * 1"
+    workflow_ref: weekly-report
+    enabled: true
+
+  - id: monthly-deep-dive
+    cron: "0 9 1 * *"
+    workflow_ref: monthly-deep-dive
+    enabled: true

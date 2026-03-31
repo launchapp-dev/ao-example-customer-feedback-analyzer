@@ -1,0 +1,62 @@
+sources:
+  - id: g2
+    name: "G2 Reviews"
+    url: "https://www.g2.com/products/YOUR_PRODUCT_SLUG/reviews"
+    type: browser
+    selectors:
+      review_container: "[itemprop='review']"
+      title: "[itemprop='name']"
+      body: "[itemprop='reviewBody']"
+      rating: "[itemprop='ratingValue']"
+      author: ".m-0.l-font"
+      date: "time[itemprop='datePublished']"
+    pagination:
+      type: click
+      next_button: "a[aria-label='Next page']"
+      max_pages: 5
+
+  - id: trustpilot
+    name: "Trustpilot"
+    url: "https://www.trustpilot.com/review/your-domain.com"
+    type: browser
+    selectors:
+      review_container: "[data-service-review-card-paper='true']"
+      title: "[data-service-review-title-typography='true']"
+      body: "[data-service-review-text-typography='true']"
+      rating: "[data-rating-typography='true']"
+      author: "[data-consumer-name-typography='true']"
+      date: "time"
+    pagination:
+      type: url_param
+      param: page
+      max_pages: 3
+
+  - id: capterra
+    name: "Capterra"
+    url: "https://www.capterra.com/p/YOUR_PRODUCT_ID/YOUR_PRODUCT_NAME/#reviews"
+    type: browser
+    selectors:
+      review_container: ".nb-review-card"
+      title: ".nb-review-card__title"
+      body: ".nb-review-card__body"
+      rating: ".nb-star-rating"
+      author: ".nb-review-card__author-name"
+      date: ".nb-review-card__date"
+    pagination:
+      type: click
+      next_button: ".pagination__arrow--right"
+      max_pages: 4
+
+  - id: product-hunt
+    name: "Product Hunt Reviews"
+    url: "https://www.producthunt.com/products/YOUR_PRODUCT/reviews"
+    type: fetch
+    selectors:
+      review_container: ".review-item"
+      body: ".review-body"
+      rating: ".rating-value"
+      author: ".reviewer-name"
+      date: ".review-date"
+    pagination:
+      type: none
+      max_pages: 1

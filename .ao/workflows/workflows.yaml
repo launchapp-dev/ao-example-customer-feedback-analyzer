@@ -1,0 +1,28 @@
+default_workflow_ref: daily-scrape
+
+workflows:
+  - id: daily-scrape
+    name: "Daily Review Scrape & Analysis"
+    description: "Scrapes new customer reviews, analyzes sentiment, and extracts themes daily"
+    phases:
+      - scrape-reviews:
+          on_verdict:
+            insufficient:
+              target: _end
+      - analyze-sentiment
+      - extract-themes
+
+  - id: weekly-report
+    name: "Weekly Recommendations & Executive Summary"
+    description: "Aggregates weekly data, generates product recommendations and executive summary"
+    phases:
+      - aggregate-weekly
+      - generate-recommendations
+      - write-executive-summary
+
+  - id: monthly-deep-dive
+    name: "Monthly Deep-Dive Report"
+    description: "Comprehensive monthly analysis with theme evolution, strategic recommendations, and trend analysis"
+    phases:
+      - aggregate-monthly
+      - generate-monthly-report
